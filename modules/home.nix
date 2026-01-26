@@ -24,6 +24,8 @@
       [
         eza
         microfetch
+        codex
+        claude-code
       ]
       ++ [ agenix ];
   };

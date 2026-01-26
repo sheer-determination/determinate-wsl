@@ -21,7 +21,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "https://flakehub.com/f/nix-community/home-manager/0"; # Latest stable
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
