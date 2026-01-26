@@ -1,40 +1,24 @@
 # Flake module for NixOS configuration
 # Uses flake-parts to organize the NixOS system configuration
 
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
   flake =
     let
-      # Configuration variables
-      username = "nixos";
-      hostname = "dnix-wsl";
+      baseVars = import ../vars;
+      hosts = import ../hosts { inherit self baseVars; };
+      mkHost =
+        host:
+        inputs.nixpkgs.lib.nixosSystem {
+          system = host.system;
+          specialArgs = {
+            vars = host.vars;
+            agenix = inputs.agenix.packages.${host.system}.default;
+          };
+          modules = host.modules;
+        };
     in
     {
-      # NixOS system configuration
-      nixosConfigurations.${hostname} = inputs.nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-
-        specialArgs = {
-          vars = {
-            inherit username hostname;
-          };
-          agenix = inputs.agenix.packages.x86_64-linux.default;
-        };
-
-        modules = [
-          # Third-party modules
-          inputs.determinate.nixosModules.default
-          inputs.nixos-wsl.nixosModules.default
-          inputs.nix-ld.nixosModules.nix-ld
-          inputs.home-manager.nixosModules.home-manager
-          inputs.agenix.nixosModules.default
-
-          # Local modules (auto-imports all .nix files from modules/)
-          ../modules
-
-          # System state version
-          { system.stateVersion = "25.05"; }
-        ];
-      };
+      nixosConfigurations = builtins.mapAttrs (_: mkHost) hosts;
     };
 }

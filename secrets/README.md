@@ -6,7 +6,7 @@ This directory contains encrypted secrets managed by [agenix](https://github.com
 
 ### 1. Generate SSH Key (if not already done)
 
-Your SSH key generation is already configured in `modules/ssh.nix` and will be created on first activation.
+Your SSH key generation is already configured in `modules/features/infra/ssh/home.nix` and will be created on first activation.
 
 ### 2. Get Your Age Public Key
 
@@ -63,7 +63,7 @@ agenix -r
 
 ## Using Secrets in NixOS Configuration
 
-In `modules/agenix.nix` or any module:
+In `modules/features/infra/agenix/nixos.nix` or any module:
 
 ```nix
 {

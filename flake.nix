@@ -31,20 +31,24 @@
     };
 
     agenix = {
-      url = "github:ryantm/agenix";
+      url = "https://flakehub.com/f/ryantm/agenix/0"; # Latest 0.x
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   # Flake outputs using flake-parts
   outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+    inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
       # Systems to support
       systems = [ "x86_64-linux" ];
 
       # Import flake modules for organization
-      imports = [ ./parts/nixos.nix ];
+      imports = [
+        inputs.flake-parts.flakeModules.modules
+        ./modules
+        ./parts/nixos.nix
+      ];
 
       # Per-system outputs
       perSystem =

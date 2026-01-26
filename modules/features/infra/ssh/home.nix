@@ -1,15 +1,9 @@
-# SSH configuration
-# Configures SSH agent and generates ed25519 key on first activation
+# SSH feature (home-manager)
 
-{ pkgs, vars, ... }:
-
+{ ... }:
 {
-  # System-level SSH agent
-  programs.ssh.startAgent = true;
-
-  # User-level SSH configuration via home-manager
-  home-manager.users.${vars.username} =
-    { lib, ... }:
+  flake.modules.homeManager.ssh =
+    { lib, pkgs, vars, ... }:
     {
       # SSH client configuration
       programs.ssh = {
