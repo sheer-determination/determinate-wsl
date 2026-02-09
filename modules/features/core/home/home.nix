@@ -6,7 +6,7 @@
     {
       pkgs,
       vars,
-      agenix,
+      inputs,
       ...
     }:
     {
@@ -24,7 +24,12 @@
             codex
             claude-code
           ]
-          ++ [ agenix ];
+          ++ [ (pkgs.callPackage "${inputs.agenix}/pkgs/agenix.nix" { ageBin = pkgs.age; }) ];
+      };
+
+      fonts = {
+        # Disable GUI font management; terminal-only environment.
+        fontconfig.enable = false;
       };
 
       programs = {

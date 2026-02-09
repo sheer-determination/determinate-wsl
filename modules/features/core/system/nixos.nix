@@ -6,12 +6,62 @@
     {
       pkgs,
       vars,
-      agenix,
+      inputs,
       ...
     }:
+    let
+      # Compatibility shim for modules that still call lib.substituteAll
+      substituteAllCompat =
+        attrs:
+        let
+          replacements = builtins.removeAttrs attrs [ "src" "text" "name" ];
+          needles = builtins.map (name: "@${name}@") (builtins.attrNames replacements);
+          coerce =
+            v:
+            if pkgs.lib.isDerivation v then v.outPath
+            else if v ? outPath then builtins.toString v.outPath
+            else builtins.toString v;
+          values = builtins.map coerce (builtins.attrValues replacements);
+          haystack =
+            if attrs ? src then builtins.readFile attrs.src
+            else if attrs ? text then attrs.text
+            else throw "lib.substituteAll expects `src` or `text`.";
+          result = builtins.replaceStrings needles values haystack;
+          name = if attrs ? name then attrs.name else "substituteAll";
+        in
+        pkgs.writeText name result;
+    in
     {
+      # Ensure all modules (including Home Manager) see a lib that still has substituteAll
+      _module.args.lib =
+        let
+          compat = substituteAllCompat;
+        in
+        pkgs.lib // {
+          substituteAll = compat;
+          strings = pkgs.lib.strings or { } // { substituteAll = compat; };
+        };
+
       # Nixpkgs configuration
-      nixpkgs.config.allowUnfree = true;
+      nixpkgs = {
+        config.allowUnfree = true;
+        overlays = [
+          (
+            final: prev:
+            let
+              compat = substituteAllCompat;
+            in
+            {
+              lib =
+                prev.lib // {
+                  substituteAll = compat;
+                  strings = prev.lib.strings or { } // { substituteAll = compat; };
+                };
+              substituteAll = compat;
+            }
+          )
+        ];
+      };
 
       # System packages
       environment.systemPackages =
@@ -46,7 +96,7 @@
           # System info
           microfetch
         ]
-        ++ [ agenix ];
+        ++ [ (pkgs.callPackage "${inputs.agenix}/pkgs/agenix.nix" { ageBin = pkgs.age; }) ];
 
       # Programs configuration
       programs.zsh.enable = true;

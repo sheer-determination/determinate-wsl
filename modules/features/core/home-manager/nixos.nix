@@ -4,7 +4,7 @@
 { self, ... }:
 {
   flake.modules.nixos.homeManager =
-    { vars, agenix, ... }:
+    { vars, inputs, ... }:
     {
       home-manager = {
         useGlobalPkgs = true;
@@ -16,9 +16,7 @@
             self.modules.homeManager.ssh
           ];
         };
-        extraSpecialArgs = {
-          inherit vars agenix;
-        };
+        extraSpecialArgs = { inherit vars inputs; };
       };
     };
 }

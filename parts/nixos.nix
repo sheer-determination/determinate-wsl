@@ -13,7 +13,7 @@
           system = host.system;
           specialArgs = {
             vars = host.vars;
-            agenix = inputs.agenix.packages.${host.system}.default;
+            inherit inputs;
           };
           modules = host.modules;
         };
