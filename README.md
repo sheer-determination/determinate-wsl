@@ -83,3 +83,17 @@ Add a new feature:
 1. Create a folder under `modules/features/core` or `modules/features/infra`
 2. Add `nixos.nix` / `home.nix` as needed, plus `default.nix`
 3. Include it in a feature set
+
+## Update Codex overlay
+
+To update the pinned Codex release URL and sha256 in the overlay:
+
+```bash
+./scripts/update-codex-overlay.sh
+```
+
+Optional: pass a custom target file path:
+
+```bash
+./scripts/update-codex-overlay.sh modules/features/core/system/nixos.nix
+```
