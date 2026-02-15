@@ -1,6 +1,6 @@
 # Curated feature set for a WSL host
 
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   flake.featureSets.wsl = [
     # External modules
@@ -11,12 +11,12 @@
     inputs.agenix.nixosModules.default
 
     # Local feature modules
-    self.modules.nixos.system
-    self.modules.nixos.wsl
-    self.modules.nixos.nixDev
-    self.modules.nixos.nixLd
-    self.modules.nixos.homeManager
-    self.modules.nixos.ssh
-    self.modules.nixos.agenix
+    inputs.self.modules.nixos.system
+    inputs.self.modules.nixos.wsl
+    inputs.self.modules.nixos.nixDev
+    inputs.self.modules.nixos.nixLd
+    inputs.self.modules.nixos.homeManager
+    inputs.self.modules.nixos.ssh
+    inputs.self.modules.nixos.agenix
   ];
 }

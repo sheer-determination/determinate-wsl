@@ -60,6 +60,27 @@
               substituteAll = compat;
             }
           )
+          (final: prev: {
+            codex = prev.stdenvNoCC.mkDerivation {
+              pname = "codex";
+              version = "0.101.0";
+              src = prev.fetchurl {
+                url = "https://github.com/openai/codex/releases/download/rust-v0.101.0/codex-x86_64-unknown-linux-musl.tar.gz";
+                sha256 = "sha256-/zY/hZfb8Dg8F2WefJJzW6qZG+irmflnxcw8aLMpJ3w=";
+              };
+              dontUnpack = true;
+              installPhase = ''
+                tar -xzf "$src"
+                install -Dm755 codex-x86_64-unknown-linux-musl $out/bin/codex
+              '';
+              meta = with prev.lib; {
+                description = "OpenAI Codex CLI";
+                homepage = "https://github.com/openai/codex";
+                license = licenses.asl20;
+                platforms = [ "x86_64-linux" ];
+              };
+            };
+          })
         ];
       };
 
@@ -69,6 +90,7 @@
         [
           # Development tools
           claude-code
+          codex
           git
           direnv
 

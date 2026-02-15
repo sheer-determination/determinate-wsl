@@ -1,0 +1,4 @@
+{ ... }:
+{
+  flake.vars = import ../../vars;
+}

@@ -1,7 +1,7 @@
 # Home-manager integration feature
 # Configures home-manager for the system user
 
-{ self, ... }:
+{ inputs, ... }:
 {
   flake.modules.nixos.homeManager =
     { vars, inputs, ... }:
@@ -11,9 +11,9 @@
         useUserPackages = true;
         users.${vars.username} = {
           imports = [
-            self.modules.homeManager.base
-            self.modules.homeManager.nixDev
-            self.modules.homeManager.ssh
+            inputs.self.modules.homeManager.base
+            inputs.self.modules.homeManager.nixDev
+            inputs.self.modules.homeManager.ssh
           ];
         };
         extraSpecialArgs = { inherit vars inputs; };
