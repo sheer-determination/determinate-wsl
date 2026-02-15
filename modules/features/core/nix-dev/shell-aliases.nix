@@ -30,6 +30,10 @@
 
     # Show dead code statistics
     nix-dead = "deadnix --hidden .";
+
+    # Update pinned Codex release in overlay
+    update-codex = "$HOME/projects/d-wsl/scripts/update-codex-overlay.sh";
+    ucodex = "$HOME/projects/d-wsl/scripts/update-codex-overlay.sh";
   };
 
   programs.bash.shellAliases = {
@@ -46,5 +50,7 @@
     nix-fmt = "nix fmt";
     nix-doc = "manix";
     nix-dead = "deadnix --hidden .";
+    update-codex = "$HOME/projects/d-wsl/scripts/update-codex-overlay.sh";
+    ucodex = "$HOME/projects/d-wsl/scripts/update-codex-overlay.sh";
   };
 }
