@@ -1,16 +1,22 @@
 # determinate-wsl flake
 
-This flake is structured using a dendritic flake-parts layout. The topology is:
+This flake uses a dendritic flake-parts layout with centralized wiring.
 
 ```
 flake.nix
 modules/
-  nix/flake-parts/        # Flake-parts wiring, systems, helper lib, devshell
-  vars/                   # Shared variables exported as flake output
-  hosts/                  # Host modules + nixosConfigurations wiring
+  flake-parts/            # All flake-parts wiring in one place
+    flake-parts.nix       # Framework + systems + local flake-parts imports
+    devshell.nix          # perSystem formatter/dev shell
+    feature-sets.nix      # Imports all feature-set modules
+    topology.nix          # Builds nixosConfigurations from configuration hosts
+  configuration/          # Consolidated user + system topology data
+    settings.nix          # Shared defaults (username, stateVersion)
+    hosts.nix             # Auto-loads host definitions from configuration/hosts
+    hosts/
+      dnix-wsl.nix
   features/               # Feature modules (core + infra)
   feature-sets/           # Curated bundles of features
-vars/default.nix          # Shared defaults consumed by modules/vars/flake-parts.nix
 ```
 
 ## Feature sets
@@ -25,12 +31,13 @@ Hosts can compose a feature set and add/override modules as needed.
 
 ## Hosts
 
-Hosts now live under `modules/hosts/`:
+Hosts are now defined under `modules/configuration/hosts/`.
 
-- `modules/hosts/<name>/flake-parts.nix` declares `flake.nixosConfigurations`
-- `modules/hosts/<name>/nixos.nix` declares `flake.modules.nixos.<name>`
+- Each host file returns `{ system, vars, modules, ... }`.
+- `modules/configuration/hosts.nix` automatically imports all host files in that directory.
+- `modules/flake-parts/topology.nix` maps those hosts into `flake.nixosConfigurations`.
 
-Example host: `modules/hosts/dnix-wsl/`.
+Example host: `modules/configuration/hosts/dnix-wsl.nix`.
 
 ## Features
 
@@ -53,7 +60,8 @@ Each feature is split by scope where applicable:
 
 - `nixos.nix` for system-level configuration
 - `home.nix` for home-manager configuration
-- optional `default.nix` for local composition helpers
+
+Wrapper `default.nix` files were removed; imports are file-based and recursive.
 
 ## Hardware configuration
 
@@ -66,22 +74,22 @@ The wrapper module at `modules/features/core/hardware/nixos.nix` imports it.
 ## How it wires together
 
 - `flake.nix` recursively loads dendritic entry files in `modules/` (`flake-parts.nix`, `nixos.nix`, `home.nix`).
-- `modules/nix/flake-parts/lib.nix` provides `self.lib.mkNixos`.
-- `modules/hosts/dnix-wsl/flake-parts.nix` uses that helper to publish `nixosConfigurations`.
-- `modules/hosts/dnix-wsl/nixos.nix` composes `self.featureSets.wsl` plus host overrides.
+- `modules/flake-parts/flake-parts.nix` is the single flake-parts entrypoint.
+- `modules/flake-parts/feature-sets.nix` imports all feature-set modules from `modules/feature-sets/`.
+- `modules/flake-parts/topology.nix` imports shared settings and hosts from `modules/configuration/` and generates `nixosConfigurations`.
 
 ## Extending the flake
 
 Add a new host:
 
-1. Create `modules/hosts/<name>/flake-parts.nix`
-2. Create `modules/hosts/<name>/nixos.nix`
-3. Reuse `self.featureSets.wsl` or define a new set in `modules/feature-sets/`
+1. Create `modules/configuration/hosts/<name>.nix`
+2. Return host fields (`system`, `vars`, `modules`)
+3. Reuse `self.featureSets.wsl` or add a new set in `modules/feature-sets/`
 
 Add a new feature:
 
 1. Create a folder under `modules/features/core` or `modules/features/infra`
-2. Add `nixos.nix` / `home.nix` as needed, plus `default.nix`
+2. Add `nixos.nix` / `home.nix` as needed
 3. Include it in a feature set
 
 ## Update Codex overlay

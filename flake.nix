@@ -38,6 +38,7 @@
   outputs =
     inputs:
     let
+      flakePartsRoot = ./modules/flake-parts/flake-parts.nix;
       dendriticEntryFiles = [
         "flake-parts.nix"
         "nixos.nix"
@@ -63,8 +64,14 @@
               [ ];
         in
         builtins.concatLists (map collectOne names);
+
+      recursiveImports = collectFlakeModules ./modules;
+      extraImports = builtins.filter (path: path != flakePartsRoot) recursiveImports;
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = collectFlakeModules ./modules;
+      # Keep flake-parts wiring anchored explicitly, then layer recursive modules.
+      imports = [ flakePartsRoot ] ++ extraImports;
+      # Defensive fallback: avoid missing `systems` if flake-parts module wiring regresses.
+      systems = [ "x86_64-linux" ];
     };
 }
