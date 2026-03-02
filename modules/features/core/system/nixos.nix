@@ -63,10 +63,10 @@
           (final: prev: {
             codex = prev.stdenvNoCC.mkDerivation {
               pname = "codex";
-              version = "0.101.0";
+              version = "0.106.0";
               src = prev.fetchurl {
-                url = "https://github.com/openai/codex/releases/download/rust-v0.101.0/codex-x86_64-unknown-linux-musl.tar.gz";
-                sha256 = "sha256-/zY/hZfb8Dg8F2WefJJzW6qZG+irmflnxcw8aLMpJ3w=";
+                url = "https://github.com/openai/codex/releases/download/rust-v0.106.0/codex-x86_64-unknown-linux-musl.tar.gz";
+                sha256 = "sha256-FXoZ3DtN/9VfghfjB+BnrNWICDvLkRd8DRKqAojWudI=";
               };
               dontUnpack = true;
               installPhase = ''
