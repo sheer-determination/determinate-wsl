@@ -15,7 +15,7 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
 
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
