@@ -3,9 +3,9 @@ set -euo pipefail
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   cat <<'EOF'
-Usage: scripts/update-codex-overlay.sh [path-to-nixos.nix]
+Usage: scripts/update-codex-overlay.sh [path-to-codex-overlay.nix]
 
-Updates the Codex overlay in modules/features/core/system/nixos.nix by:
+Updates the Codex overlay in modules/aspects/codex-overlay.nix by:
 1. Resolving latest tag and asset URL from the GitHub Releases API.
 2. Prefetching the tarball with Nix to compute a new sha256.
 3. Rewriting version/url/sha256 in the codex derivation block.
@@ -28,7 +28,7 @@ require_cmd nix
 require_cmd perl
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-target_file="${1:-$repo_root/modules/features/core/system/nixos.nix}"
+target_file="${1:-$repo_root/modules/aspects/codex-overlay.nix}"
 
 if [[ ! -f "$target_file" ]]; then
   echo "Target file not found: $target_file" >&2

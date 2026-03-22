@@ -2,6 +2,26 @@
 
 All notable changes to this repository since the start of the `beta` branch are documented here.
 
+## [3.0.0] - 2026-03-22
+
+### Breaking
+- Replaced the custom `featureSets` and recursive `nixos.nix` / `home.nix` wiring with a Den-based dendritic structure built from `modules/dendritic.nix`, `modules/defaults.nix`, and `modules/hosts.nix`.
+- Removed the public `featureSets.wsl`, `self.modules.nixos.*`, and `self.modules.homeManager.*` APIs.
+- Deleted the old `modules/configuration/`, `modules/feature-sets/`, `modules/features/`, and `modules/flake-parts/` trees.
+
+### Added
+- Top-level Den modules: `dendritic.nix`, `defaults.nix`, `hosts.nix`, `devshell.nix`, and `nh.nix`.
+- Uniquely named aspect files under `modules/aspects/` for host, user, WSL, shell, SSH, nix tooling, nix-ld, Codex overlay, and hardware concerns.
+- Den host declaration for `dnix-wsl` and user declaration for `nixos`.
+- Dedicated `modules/aspects/determinate-nix.nix` for Determinate's NixOS module.
+
+### Changed
+- `flake.nix` is now a thin `mkFlake` wrapper over `inputs.import-tree ./modules`.
+- The single-host hardware configuration now lives directly in `modules/aspects/dnix-wsl.nix`.
+- `scripts/update-codex-overlay.sh` now targets `modules/aspects/codex-overlay.nix` by default.
+- `README.md` was rewritten to describe the Den-based structure and new public interface.
+- The `determinate` flake input no longer forces `inputs.nixpkgs.follows`, matching Determinate's cache guidance.
+
 ## [2.1.0] - 2026-02-15
 
 ### Breaking
