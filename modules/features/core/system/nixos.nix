@@ -63,10 +63,10 @@
           (final: prev: {
             codex = prev.stdenvNoCC.mkDerivation {
               pname = "codex";
-              version = "0.106.0";
+              version = "0.116.0";
               src = prev.fetchurl {
-                url = "https://github.com/openai/codex/releases/download/rust-v0.106.0/codex-x86_64-unknown-linux-musl.tar.gz";
-                sha256 = "sha256-FXoZ3DtN/9VfghfjB+BnrNWICDvLkRd8DRKqAojWudI=";
+                url = "https://github.com/openai/codex/releases/download/rust-v0.116.0/codex-x86_64-unknown-linux-musl.tar.gz";
+                sha256 = "sha256-r6CJwDLDExeSGrwC+4gUU67UqoADWEEhce/NBp7OoeM=";
               };
               dontUnpack = true;
               installPhase = ''
@@ -93,7 +93,7 @@
           codex
           git
           direnv
-
+          lazygit
           # Editors
           vim
           neovim
