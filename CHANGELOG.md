@@ -1,6 +1,20 @@
 # Changelog
 
-All notable changes to this repository since the start of the `beta` branch are documented here.
+## [3.1.0] - 2026-03-22
+
+### Changed
+- Completed the migration of `d-wsl` to the new Den-based single-host dendritic layout.
+- Replaced the old feature-set and recursive module tree with top-level Den modules plus uniquely named aspect files under `modules/aspects/`.
+- Kept the flake single-host focused with a single `modules/hosts.nix` entry for the `dnix-wsl` laptop.
+- Reworked the WSL, Home Manager, nix-ld, shell, SSH bootstrap, nix tooling, and Codex overlay behavior into the new aspect structure.
+- Updated `README.md` to document the new Den layout, public interface, and Determinate Nix activation flow.
+
+### Fixed
+- Moved Determinate Nix into its own dedicated aspect instead of bundling it with base system packages.
+- Removed the unsupported `determinate.inputs.nixpkgs.follows = "nixpkgs"` wiring so Determinate can use its own pinned `nixpkgs`, which matches upstream guidance and avoids cache-miss issues.
+- Switched the Determinate FlakeHub selector from `/3` to `/*` to align with current Determinate documentation.
+- Refreshed `flake.lock` so the Determinate input and its nested `nixpkgs` dependency match the corrected configuration.
+- Verified the refactor with `nix flake show`, targeted `nix eval` checks, and a successful `nix build .#nixosConfigurations.dnix-wsl.config.system.build.toplevel --dry-run`.
 
 ## [3.0.0] - 2026-03-22
 
