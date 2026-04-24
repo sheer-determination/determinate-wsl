@@ -1,7 +1,10 @@
-{ inputs, ... }:
 {
   perSystem =
-    { pkgs, system, ... }:
+    {
+      inputs',
+      pkgs,
+      ...
+    }:
     {
       formatter = pkgs.nixfmt-tree;
 
@@ -17,7 +20,7 @@
             nil
             manix
           ]
-          ++ [ inputs.codex-cli-nix.packages.${system}.default ];
+          ++ [ inputs'.codex-cli-nix.packages.default ];
 
         shellHook = ''
           echo "d-wsl development environment"

@@ -1,5 +1,5 @@
 {
-  den.aspects."nixpkgs-substitute-all-compat".nixos =
+  den.aspects.nixpkgs-compat.nixos =
     { pkgs, ... }:
     let
       substituteAllCompat =
@@ -27,10 +27,9 @@
               attrs.text
             else
               throw "lib.substituteAll expects `src` or `text`.";
-          result = builtins.replaceStrings needles values haystack;
           name = if attrs ? name then attrs.name else "substituteAll";
         in
-        pkgs.writeText name result;
+        pkgs.writeText name (builtins.replaceStrings needles values haystack);
     in
     {
       _module.args.lib =

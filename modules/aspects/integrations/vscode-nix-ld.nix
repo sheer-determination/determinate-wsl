@@ -1,5 +1,5 @@
 {
-  den.aspects.nix-ld-vscode =
+  den.aspects.vscode-nix-ld =
     { pkgs, ... }:
     let
       serverEnvSetup = ''

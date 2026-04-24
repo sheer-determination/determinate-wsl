@@ -1,10 +1,7 @@
+{ inputs, ... }:
 {
-  den.aspects.system-base.nixos =
-    {
-      pkgs,
-      inputs,
-      ...
-    }:
+  den.aspects.nixos-base.nixos =
+    { pkgs, ... }:
     {
       imports = [
         inputs.nix-ld.nixosModules.nix-ld

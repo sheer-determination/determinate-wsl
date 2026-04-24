@@ -1,5 +1,5 @@
 {
-  den.aspects.ssh-bootstrap =
+  den.aspects.ssh =
     {
       host,
       user,

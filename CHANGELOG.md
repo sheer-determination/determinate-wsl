@@ -4,10 +4,14 @@
 
 ### Changed
 - Renamed the public WSL host and host aspect from `dnix-wsl` to `d-wsl`.
-- Renamed Den module files to the current `den.nix`, `d-wsl.nix`, `nixos.nix`, and `system-base.nix` layout.
+- Renamed top-level module files to clearer single-purpose names: `flake-file.nix`, `host.nix`, `dev.nix`, and `rebuild.nix`.
+- Reorganized local aspects under `hosts/`, `users/`, `system/`, `home/`, and `integrations/`.
+- Renamed helper aspects by role, including `host-d-wsl`, `user-nixos`, `nixos-base`, `dev-tools`, and `vscode-nix-ld`.
+- Moved the Nixpkgs compatibility shim to `modules/aspects/system/nixpkgs-compat.nix` and renamed its aspect to `nixpkgs-compat`.
+- Replaced the hand-written Den bootstrap with `modules/flake-file.nix`, `flake-file`, and generated `flake.nix` wiring.
+- Switched flake package lookups to Den's `inputs'` provider.
 - Replaced broad unfree package allowance with Den's package-specific unfree battery for `claude-code` and `unrar`.
 - Switched Codex CLI installation from the local tarball overlay to the `codex-cli-nix` flake input with the `codex-cli.cachix.org` substituter.
-- Moved the Nixpkgs `substituteAll` compatibility shim into a dedicated non-Codex aspect.
 - Replaced rebuild aliases that used direct `nix` or `nixos-rebuild` commands with explicit `nh os ... -H d-wsl` equivalents where applicable.
 
 ### Removed

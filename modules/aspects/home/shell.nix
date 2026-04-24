@@ -1,8 +1,12 @@
 {
-  den.aspects.home-shell.homeManager =
-    { inputs, pkgs, ... }:
+  den.aspects.shell.homeManager =
+    {
+      inputs',
+      pkgs,
+      ...
+    }:
     let
-      codex-cli = inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      codex-cli = inputs'.codex-cli-nix.packages.default;
     in
     {
       home.packages =

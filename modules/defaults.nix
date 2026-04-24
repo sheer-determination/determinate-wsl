@@ -14,5 +14,6 @@
   den.default.includes = [
     den.provides.define-user
     den.provides.hostname
+    den.provides.inputs'
   ];
 }

@@ -1,12 +1,12 @@
-{ den, inputs, ... }:
+{ den, ... }:
 {
-  den.aspects."d-wsl" =
+  den.aspects.host-d-wsl =
     { host, ... }:
     {
       includes = [
-        den.aspects.determinate-nix
-        den.aspects."nixpkgs-substitute-all-compat"
-        den.aspects.system-base
+        den.aspects.nixpkgs-compat
+        den.aspects.determinate
+        den.aspects.nixos-base
         (den.provides.unfree [
           "claude-code"
           "unrar"
@@ -20,7 +20,6 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; };
 
           fileSystems."/".device = "/dev/disk/by-label/nixos";
 

@@ -16,7 +16,7 @@ let
   };
 in
 {
-  den.aspects.nix-tooling = {
+  den.aspects.dev-tools = {
     nixos =
       { pkgs, ... }:
       {
