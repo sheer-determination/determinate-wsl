@@ -69,7 +69,7 @@ sudo nixos-rebuild switch --flake .#dnix-wsl \
 Once the machine is running Determinate Nix, normal rebuilds should be enough:
 
 ```bash
-nh os switch .#dnix-wsl
+nh os switch . -H dnix-wsl
 ```
 
 ## Codex CLI

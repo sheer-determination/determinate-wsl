@@ -6,9 +6,9 @@ let
     nix-clean = "statix fix . && deadnix --edit . && nix fmt";
     nix-check = "nix flake check |& nom";
     nix-update = "nix flake update |& nom";
-    nom-build = "nh os build .#dnix-wsl";
-    nom-switch = "nh os switch .#dnix-wsl";
-    nom-test = "nh os test .#dnix-wsl";
+    nom-build = "nh os build . -H dnix-wsl";
+    nom-switch = "nh os switch . -H dnix-wsl";
+    nom-test = "nh os test . -H dnix-wsl";
     nix-deps = "nix-tree /run/current-system";
     nix-fmt = "nix fmt";
     nix-doc = "manix";
