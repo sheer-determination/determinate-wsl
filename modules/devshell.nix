@@ -1,20 +1,23 @@
-{ ... }:
+{ inputs, ... }:
 {
   perSystem =
-    { pkgs, ... }:
+    { pkgs, system, ... }:
     {
-      formatter = pkgs.nixfmt-rfc-style;
+      formatter = pkgs.nixfmt;
 
       devShells.default = pkgs.mkShell {
-        packages = with pkgs; [
-          nixfmt-rfc-style
-          alejandra
-          git
-          statix
-          deadnix
-          nil
-          manix
-        ];
+        packages =
+          with pkgs;
+          [
+            nixfmt
+            alejandra
+            git
+            statix
+            deadnix
+            nil
+            manix
+          ]
+          ++ [ inputs.codex-cli-nix.packages.${system}.default ];
 
         shellHook = ''
           echo "d-wsl development environment"

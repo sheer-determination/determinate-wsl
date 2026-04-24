@@ -1,13 +1,18 @@
 {
   den.aspects.home-shell.homeManager =
-    { pkgs, ... }:
+    { inputs, pkgs, ... }:
+    let
+      codex-cli = inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
     {
-      home.packages = with pkgs; [
-        eza
-        microfetch
-        codex
-        claude-code
-      ];
+      home.packages =
+        with pkgs;
+        [
+          eza
+          microfetch
+          claude-code
+        ]
+        ++ [ codex-cli ];
 
       fonts.fontconfig.enable = false;
 

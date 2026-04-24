@@ -36,6 +36,11 @@
       url = "https://flakehub.com/f/ryantm/agenix/0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    codex-cli-nix = {
+      url = "github:sadjow/codex-cli-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

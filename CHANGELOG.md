@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Switched Codex CLI installation from the local tarball overlay to the `codex-cli-nix` flake input with the `codex-cli.cachix.org` substituter.
+- Moved the Nixpkgs `substituteAll` compatibility shim into a dedicated non-Codex aspect.
+- Replaced rebuild aliases that used direct `nix` or `nixos-rebuild` commands with `nh os` equivalents where applicable.
+
+### Removed
+- Removed the manual Codex overlay and update script.
+
 ## [3.1.0] - 2026-03-22
 
 ### Changed

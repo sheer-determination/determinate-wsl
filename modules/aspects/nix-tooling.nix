@@ -6,15 +6,13 @@ let
     nix-clean = "statix fix . && deadnix --edit . && nix fmt";
     nix-check = "nix flake check |& nom";
     nix-update = "nix flake update |& nom";
-    nom-build = "nix build |& nom";
-    nom-switch = "sudo nixos-rebuild switch --flake .# |& nom";
-    nom-test = "sudo nixos-rebuild test --flake .# |& nom";
+    nom-build = "nh os build .#dnix-wsl";
+    nom-switch = "nh os switch .#dnix-wsl";
+    nom-test = "nh os test .#dnix-wsl";
     nix-deps = "nix-tree /run/current-system";
     nix-fmt = "nix fmt";
     nix-doc = "manix";
     nix-dead = "deadnix --hidden .";
-    update-codex = "$HOME/projects/d-wsl/scripts/update-codex-overlay.sh";
-    ucodex = "$HOME/projects/d-wsl/scripts/update-codex-overlay.sh";
   };
 in
 {

@@ -13,11 +13,18 @@
 
       nixpkgs.config.allowUnfree = true;
 
+      nix.settings = {
+        substituters = [ "https://codex-cli.cachix.org" ];
+        trusted-public-keys = [
+          "codex-cli.cachix.org-1:1Br3H1hHoRYG22n//cGKJOk3cQXgYobUel6O8DgSing="
+        ];
+      };
+
       environment.systemPackages =
         with pkgs;
         [
           claude-code
-          codex
+          nh
           git
           direnv
           lazygit

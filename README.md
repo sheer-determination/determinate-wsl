@@ -18,8 +18,8 @@ modules/
     dnix-wsl.nix                # main host aspect
     nixos-user.nix              # main user aspect for user `nixos`
     base-system-packages.nix
-    codex-overlay.nix
     home-shell.nix
+    nixpkgs-substitute-all-compat.nix
     nix-ld-vscode.nix
     nix-tooling.nix
     ssh-bootstrap.nix
@@ -69,8 +69,15 @@ sudo nixos-rebuild switch --flake .#dnix-wsl \
 Once the machine is running Determinate Nix, normal rebuilds should be enough:
 
 ```bash
-sudo nixos-rebuild switch --flake .#dnix-wsl
+nh os switch .#dnix-wsl
 ```
+
+## Codex CLI
+
+Codex CLI is provided by the `codex-cli-nix` input and cached through
+`https://codex-cli.cachix.org`. The NixOS configuration installs the Cachix
+substituter and trusted public key, while Home Manager and the dev shell install
+the flake package directly.
 
 ## Den batteries in use
 
@@ -93,17 +100,3 @@ Add a new reusable concern:
 1. Create a uniquely named file under `modules/aspects/`
 2. Export it as `den.aspects.<name>`
 3. Include it from the relevant host or user aspect
-
-## Update Codex overlay
-
-To update the pinned Codex release URL and sha256 in the overlay:
-
-```bash
-./scripts/update-codex-overlay.sh
-```
-
-Optional: pass a custom target file path:
-
-```bash
-./scripts/update-codex-overlay.sh modules/aspects/codex-overlay.nix
-```
