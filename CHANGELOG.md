@@ -1,14 +1,19 @@
 # Changelog
 
-## Unreleased
+## [3.5.0] - 2026-04-24
 
 ### Changed
+- Renamed the public WSL host and host aspect from `dnix-wsl` to `d-wsl`.
+- Renamed Den module files to the current `den.nix`, `d-wsl.nix`, `nixos.nix`, and `system-base.nix` layout.
+- Replaced broad unfree package allowance with Den's package-specific unfree battery for `claude-code` and `unrar`.
 - Switched Codex CLI installation from the local tarball overlay to the `codex-cli-nix` flake input with the `codex-cli.cachix.org` substituter.
 - Moved the Nixpkgs `substituteAll` compatibility shim into a dedicated non-Codex aspect.
-- Replaced rebuild aliases that used direct `nix` or `nixos-rebuild` commands with explicit `nh os ... -H dnix-wsl` equivalents where applicable.
+- Replaced rebuild aliases that used direct `nix` or `nixos-rebuild` commands with explicit `nh os ... -H d-wsl` equivalents where applicable.
 
 ### Removed
 - Removed the manual Codex overlay and update script.
+- Removed the local WSL platform aspect; Den's WSL context provider now imports NixOS-WSL, with only local WSL extras kept in the host aspect.
+- Removed the unused root `flake-aspects` input.
 
 ## [3.1.0] - 2026-03-22
 

@@ -3,7 +3,7 @@
   perSystem =
     { pkgs, system, ... }:
     {
-      formatter = pkgs.nixfmt;
+      formatter = pkgs.nixfmt-tree;
 
       devShells.default = pkgs.mkShell {
         packages =

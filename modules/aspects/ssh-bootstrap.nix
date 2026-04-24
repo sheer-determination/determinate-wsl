@@ -1,6 +1,11 @@
 {
   den.aspects.ssh-bootstrap =
-    { host, user, pkgs, ... }:
+    {
+      host,
+      user,
+      pkgs,
+      ...
+    }:
     {
       nixos.programs.ssh.startAgent = true;
 

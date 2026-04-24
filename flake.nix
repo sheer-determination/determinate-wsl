@@ -6,8 +6,6 @@
 
     den.url = "github:vic/den";
 
-    flake-aspects.url = "github:vic/flake-aspects";
-
     import-tree.url = "github:vic/import-tree";
 
     flake-parts = {

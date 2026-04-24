@@ -6,7 +6,7 @@ This directory contains encrypted secrets managed by [agenix](https://github.com
 
 ### 1. Generate SSH Key (if not already done)
 
-Your SSH key generation is already configured in `modules/features/infra/ssh/home.nix` and will be created on first activation.
+Your SSH key generation is already configured in `modules/aspects/ssh-bootstrap.nix` and will be created on first activation.
 
 ### 2. Get Your Age Public Key
 
@@ -63,13 +63,13 @@ agenix -r
 
 ## Using Secrets in NixOS Configuration
 
-In `modules/features/infra/agenix/nixos.nix` or any module:
+In `modules/aspects/system-base.nix` or any NixOS aspect:
 
 ```nix
 {
   age.secrets.example-secret = {
     file = ../secrets/example-secret.age;
-    owner = vars.username;
+    owner = "nixos";
     group = "users";
     mode = "400";
   };
@@ -84,7 +84,7 @@ The decrypted secret will be available at `/run/agenix/example-secret`.
 ```nix
 age.secrets.github-ssh-key = {
   file = ../secrets/github-ssh-key.age;
-  owner = vars.username;
+  owner = "nixos";
   mode = "400";
 };
 
@@ -96,7 +96,7 @@ programs.ssh.matchBlocks."github.com".identityFile = "/run/agenix/github-ssh-key
 ```nix
 age.secrets.api-token = {
   file = ../secrets/api-token.age;
-  owner = vars.username;
+  owner = "nixos";
 };
 
 # Reference in environment

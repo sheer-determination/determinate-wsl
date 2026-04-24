@@ -1,5 +1,5 @@
 {
-  den.aspects.base-system-packages.nixos =
+  den.aspects.system-base.nixos =
     {
       pkgs,
       inputs,
@@ -10,8 +10,6 @@
         inputs.nix-ld.nixosModules.nix-ld
         inputs.agenix.nixosModules.default
       ];
-
-      nixpkgs.config.allowUnfree = true;
 
       nix.settings = {
         substituters = [ "https://codex-cli.cachix.org" ];

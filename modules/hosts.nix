@@ -1,12 +1,14 @@
 { inputs, ... }:
 {
-  den.hosts.x86_64-linux.dnix-wsl = {
+  den.hosts.x86_64-linux."d-wsl" = {
     instantiate =
       args:
       inputs.nixpkgs.lib.nixosSystem (
         args
         // {
-          specialArgs = (args.specialArgs or { }) // { inherit inputs; };
+          specialArgs = (args.specialArgs or { }) // {
+            inherit inputs;
+          };
         }
       );
 
