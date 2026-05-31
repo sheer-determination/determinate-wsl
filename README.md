@@ -45,7 +45,8 @@ modules/
 Den's WSL context provider is activated by `host.wsl.enable = true` in
 `modules/host.nix`. The locked Den version still requires `inputs.nixos-wsl`
 for the default WSL module, so that input remains. Local WSL-specific extras are
-limited to `pkgs.wslu` and `wsl.wslConf.network.hostname`.
+limited to `wsl.wslConf.network.hostname` and the `/usr/bin/bash` compatibility
+link used by external WSL launchers.
 
 ## Determinate Nix
 
@@ -73,7 +74,8 @@ nh os switch . -H d-wsl
 Codex CLI is provided by the `codex-cli-nix` input and cached through
 `https://codex-cli.cachix.org`. The NixOS configuration installs the Cachix
 substituter and trusted public key, while Home Manager and the dev shell install
-the flake package directly.
+the flake package directly. The WSL host activation also creates `/usr/bin/bash`
+for the Codex app and other launchers that hard-code that FHS path.
 
 ## Den Batteries In Use
 

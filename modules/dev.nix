@@ -15,6 +15,7 @@
             nixfmt
             alejandra
             git
+            ripgrep
             statix
             deadnix
             nil

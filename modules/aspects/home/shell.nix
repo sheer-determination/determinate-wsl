@@ -14,6 +14,7 @@
         [
           eza
           microfetch
+          ripgrep
           claude-code
         ]
         ++ [ codex-cli ];
