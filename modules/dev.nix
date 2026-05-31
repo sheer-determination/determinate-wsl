@@ -1,14 +1,11 @@
+{ den, inputs, ... }:
 {
-  perSystem =
-    {
-      inputs',
-      pkgs,
-      ...
-    }:
-    {
-      formatter = pkgs.nixfmt-tree;
+  den.schema.flake-system.includes = [ den.aspects.dev-shell ];
 
-      devShells.default = pkgs.mkShell {
+  den.aspects.dev-shell.devShells =
+    { pkgs, ... }:
+    {
+      default = pkgs.mkShell {
         packages =
           with pkgs;
           [
@@ -21,17 +18,7 @@
             nil
             manix
           ]
-          ++ [ inputs'.codex-cli-nix.packages.default ];
-
-        shellHook = ''
-          echo "d-wsl development environment"
-          echo ""
-          echo "Useful commands:"
-          echo "  nix flake check"
-          echo "  nix fmt"
-          echo "  statix check ."
-          echo "  deadnix ."
-        '';
+          ++ [ inputs.codex-cli-nix.packages.${pkgs.system}.default ];
       };
     };
 }

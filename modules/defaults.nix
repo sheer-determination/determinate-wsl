@@ -12,8 +12,7 @@
   };
 
   den.default.includes = [
-    den.provides.define-user
-    den.provides.hostname
-    den.provides.inputs'
+    den.batteries.define-user
+    den.batteries.hostname
   ];
 }

@@ -1,5 +1,26 @@
 # Changelog
 
+## [3.6.0] - 2026-05-31
+
+### Changed
+- Switched the evaluated NixOS system to `26.05` through refreshed inputs.
+- Replaced generated `flake-file`/`flake-parts` wiring with a hand-written Den flake that imports `inputs.den.flakeModule` directly and exports Den-generated outputs.
+- Pointed the Den input at the local checkout in `/home/nixos/projects/den` for active Den development.
+- Moved dev shell and `nh` rebuild package outputs onto Den `devShells` and `packages` routes.
+- Updated local Den references from `den.provides.*` to current `den.batteries.*` names.
+- Replaced flake-parts `inputs'` package lookups with direct system-qualified flake input lookups.
+
+### Added
+- Added `bubblewrap` to the base NixOS package set so sandboxed tools can find `bwrap` after switching.
+- Added the WSL `/usr/bin/bash` compatibility activation hook for external launchers that hard-code that path.
+
+### Removed
+- Removed root `flake-file`, `flake-parts`, and `nixpkgs-lib` inputs from the flake and lock file.
+- Removed the generated `modules/flake-file.nix` module in favor of `modules/den.nix`.
+
+### Notes
+- Changes since the prior tagged release `v3.1.0` also include adopting `codex-cli-nix`, making `nh os` aliases target `d-wsl` explicitly, and reorganizing Den aspects into role-oriented `hosts`, `users`, `system`, `home`, and `integrations` directories.
+
 ## [3.5.0] - 2026-04-24
 
 ### Changed

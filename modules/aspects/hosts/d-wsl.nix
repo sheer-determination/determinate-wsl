@@ -7,7 +7,7 @@
         den.aspects.nixpkgs-compat
         den.aspects.determinate
         den.aspects.nixos-base
-        (den.provides.unfree [
+        (den.batteries.unfree [
           "claude-code"
           "unrar"
         ])

@@ -46,7 +46,7 @@
 
       nixpkgs.overlays = [
         (
-          final: prev:
+          _final: prev:
           let
             compat = substituteAllCompat;
           in

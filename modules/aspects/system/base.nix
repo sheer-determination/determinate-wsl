@@ -28,6 +28,7 @@
           micro
           tmux
           bottom
+          bubblewrap
           curl
           wget
           rsync
